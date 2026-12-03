@@ -1,0 +1,898 @@
+{
+    "type": "MySQLNotebook",
+    "version": "1.0",
+    "caption": "DB Notebook 4",
+    "content": "SELECT * FROM Books\r\nWHERE book_title LIKE '%Java%';\r\n\r\nSELECT * FROM Books\r\nWHERE category = 'Programming';\r\nSELECT\r\n    u.user_name,\r\n    b.book_title,\r\n    t.issue_date,\r\n    t.due_date,\r\n    t.return_date,\r\n    t.transaction_status\r\nFROM Transactions t\r\nJOIN Users u ON t.user_id = u.user_id\r\nJOIN Books b ON t.book_id = b.book_id;\r\nSELECT\r\n    u.user_name,\r\n    COUNT(t.transaction_id) AS total_borrowed\r\nFROM Users u\r\nLEFT JOIN Transactions t\r\nON u.user_id = t.user_id\r\nGROUP BY u.user_id, u.user_name;\r\nSELECT *\r\nFROM Books b\r\nWHERE NOT EXISTS (\r\n    SELECT 1\r\n    FROM Transactions t\r\n    WHERE t.book_id = b.book_id\r\n);\r\n",
+    "options": {
+        "tabSize": 4,
+        "insertSpaces": true,
+        "indentSize": 4,
+        "defaultEOL": "CRLF",
+        "trimAutoWhitespace": true
+    },
+    "viewState": {
+        "cursorState": [
+            {
+                "inSelectionMode": false,
+                "selectionStart": {
+                    "lineNumber": 30,
+                    "column": 1
+                },
+                "position": {
+                    "lineNumber": 30,
+                    "column": 1
+                }
+            }
+        ],
+        "viewState": {
+            "scrollLeft": 0,
+            "firstPosition": {
+                "lineNumber": 11,
+                "column": 1
+            },
+            "firstPositionDeltaTop": -2
+        },
+        "contributionsState": {
+            "editor.contrib.folding": {},
+            "editor.contrib.wordHighlighter": false
+        }
+    },
+    "contexts": [
+        {
+            "state": {
+                "start": 1,
+                "end": 30,
+                "language": "mysql",
+                "result": {
+                    "type": "resultIds",
+                    "list": [
+                        "c60bd7eb-b473-4d07-863c-654adae8bec3",
+                        "a7c2b7cb-e415-4995-de35-216722cb944d",
+                        "98b5761e-4f83-4ddb-ae49-f04a61ce2d41",
+                        "2a453989-8beb-447e-fa6a-08a0402d4e66",
+                        "b9cea8fd-8db6-431e-fa68-1fe9d0bc8db4"
+                    ]
+                },
+                "currentHeight": 352,
+                "currentSet": 5,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 600
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": [
+                {
+                    "tabId": "0f627dc4-a86e-4cc7-e500-6351ff37871b",
+                    "resultId": "c60bd7eb-b473-4d07-863c-654adae8bec3",
+                    "rows": [
+                        {
+                            "0": 1,
+                            "1": "Java Programming",
+                            "2": "James Gosling",
+                            "3": "Programming",
+                            "4": "Pearson",
+                            "5": "9780000000001",
+                            "6": 5,
+                            "7": 5,
+                            "8": "2026-12-03"
+                        }
+                    ],
+                    "columns": [
+                        {
+                            "title": "book_id",
+                            "field": "0",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": true,
+                            "nullable": false,
+                            "autoIncrement": true
+                        },
+                        {
+                            "title": "book_title",
+                            "field": "1",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "author",
+                            "field": "2",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "category",
+                            "field": "3",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "publisher",
+                            "field": "4",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "isbn",
+                            "field": "5",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "total_copies",
+                            "field": "6",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "available_copies",
+                            "field": "7",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "added_date",
+                            "field": "8",
+                            "dataType": {
+                                "type": 27,
+                                "needsQuotes": true
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": "curdate()"
+                        }
+                    ],
+                    "executionInfo": {
+                        "text": "OK, 1 record retrieved in 0.987ms"
+                    },
+                    "totalRowCount": 1,
+                    "hasMoreRows": false,
+                    "currentPage": 0,
+                    "index": 0,
+                    "sql": "SELECT * FROM Books\nWHERE book_title LIKE '%Java%'",
+                    "updatable": true,
+                    "fullTableName": "Books"
+                },
+                {
+                    "tabId": "0f627dc4-a86e-4cc7-e500-6351ff37871b",
+                    "resultId": "a7c2b7cb-e415-4995-de35-216722cb944d",
+                    "rows": [
+                        {
+                            "0": 1,
+                            "1": "Java Programming",
+                            "2": "James Gosling",
+                            "3": "Programming",
+                            "4": "Pearson",
+                            "5": "9780000000001",
+                            "6": 5,
+                            "7": 5,
+                            "8": "2026-12-03"
+                        },
+                        {
+                            "0": 2,
+                            "1": "Python Programming",
+                            "2": "Guido van Rossum",
+                            "3": "Programming",
+                            "4": "McGraw Hill",
+                            "5": "9780000000002",
+                            "6": 4,
+                            "7": 4,
+                            "8": "2026-12-03"
+                        }
+                    ],
+                    "columns": [
+                        {
+                            "title": "book_id",
+                            "field": "0",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": true,
+                            "nullable": false,
+                            "autoIncrement": true
+                        },
+                        {
+                            "title": "book_title",
+                            "field": "1",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "author",
+                            "field": "2",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "category",
+                            "field": "3",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "publisher",
+                            "field": "4",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "isbn",
+                            "field": "5",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "total_copies",
+                            "field": "6",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "available_copies",
+                            "field": "7",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "added_date",
+                            "field": "8",
+                            "dataType": {
+                                "type": 27,
+                                "needsQuotes": true
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": "curdate()"
+                        }
+                    ],
+                    "executionInfo": {
+                        "text": "OK, 2 records retrieved in 1.624ms"
+                    },
+                    "totalRowCount": 2,
+                    "hasMoreRows": false,
+                    "currentPage": 0,
+                    "index": 1,
+                    "sql": "\n\nSELECT * FROM Books\nWHERE category = 'Programming'",
+                    "updatable": true,
+                    "fullTableName": "Books"
+                },
+                {
+                    "tabId": "0f627dc4-a86e-4cc7-e500-6351ff37871b",
+                    "resultId": "98b5761e-4f83-4ddb-ae49-f04a61ce2d41",
+                    "rows": [
+                        {
+                            "0": "Arun",
+                            "1": "Java Programming",
+                            "2": "2026-12-03",
+                            "3": "2026-12-17",
+                            "4": "2026-12-03",
+                            "5": "RETURNED"
+                        }
+                    ],
+                    "columns": [
+                        {
+                            "title": "user_name",
+                            "field": "0",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "book_title",
+                            "field": "1",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "issue_date",
+                            "field": "2",
+                            "dataType": {
+                                "type": 27,
+                                "needsQuotes": true
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "due_date",
+                            "field": "3",
+                            "dataType": {
+                                "type": 27,
+                                "needsQuotes": true
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "return_date",
+                            "field": "4",
+                            "dataType": {
+                                "type": 27,
+                                "needsQuotes": true
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "transaction_status",
+                            "field": "5",
+                            "dataType": {
+                                "type": 43,
+                                "needsQuotes": true
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        }
+                    ],
+                    "executionInfo": {
+                        "text": "OK, 1 record retrieved in 1.003ms"
+                    },
+                    "totalRowCount": 1,
+                    "hasMoreRows": false,
+                    "currentPage": 0,
+                    "index": 2,
+                    "sql": "\nSELECT\n    u.user_name,\n    b.book_title,\n    t.issue_date,\n    t.due_date,\n    t.return_date,\n    t.transaction_status\nFROM Transactions t\nJOIN Users u ON t.user_id = u.user_id\nJOIN Books b ON t.book_id = b.book_id",
+                    "updatable": false,
+                    "fullTableName": ""
+                },
+                {
+                    "tabId": "0f627dc4-a86e-4cc7-e500-6351ff37871b",
+                    "resultId": "2a453989-8beb-447e-fa6a-08a0402d4e66",
+                    "rows": [
+                        {
+                            "0": "Arun",
+                            "1": 1
+                        },
+                        {
+                            "0": "Priya",
+                            "1": 0
+                        },
+                        {
+                            "0": "Karthik",
+                            "1": 0
+                        },
+                        {
+                            "0": "Divya",
+                            "1": 0
+                        },
+                        {
+                            "0": "Rahul",
+                            "1": 0
+                        }
+                    ],
+                    "columns": [
+                        {
+                            "title": "user_name",
+                            "field": "0",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "total_borrowed",
+                            "field": "1",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        }
+                    ],
+                    "executionInfo": {
+                        "text": "OK, 5 records retrieved in 1.309ms"
+                    },
+                    "totalRowCount": 5,
+                    "hasMoreRows": false,
+                    "currentPage": 0,
+                    "index": 3,
+                    "sql": "\nSELECT\n    u.user_name,\n    COUNT(t.transaction_id) AS total_borrowed\nFROM Users u\nLEFT JOIN Transactions t\nON u.user_id = t.user_id\nGROUP BY u.user_id, u.user_name",
+                    "updatable": false,
+                    "fullTableName": ""
+                },
+                {
+                    "tabId": "0f627dc4-a86e-4cc7-e500-6351ff37871b",
+                    "resultId": "b9cea8fd-8db6-431e-fa68-1fe9d0bc8db4",
+                    "rows": [
+                        {
+                            "0": 2,
+                            "1": "Python Programming",
+                            "2": "Guido van Rossum",
+                            "3": "Programming",
+                            "4": "McGraw Hill",
+                            "5": "9780000000002",
+                            "6": 4,
+                            "7": 4,
+                            "8": "2026-12-03"
+                        },
+                        {
+                            "0": 3,
+                            "1": "Database Management Systems",
+                            "2": "Ramez Elmasri",
+                            "3": "Database",
+                            "4": "Pearson",
+                            "5": "9780000000003",
+                            "6": 3,
+                            "7": 3,
+                            "8": "2026-12-03"
+                        },
+                        {
+                            "0": 4,
+                            "1": "Clean Code",
+                            "2": "Robert C. Martin",
+                            "3": "Computer Science",
+                            "4": "Prentice Hall",
+                            "5": "9780000000004",
+                            "6": 2,
+                            "7": 2,
+                            "8": "2026-12-03"
+                        },
+                        {
+                            "0": 5,
+                            "1": "Computer Networks",
+                            "2": "Andrew S. Tanenbaum",
+                            "3": "Networking",
+                            "4": "Pearson",
+                            "5": "9780000000005",
+                            "6": 4,
+                            "7": 4,
+                            "8": "2026-12-03"
+                        },
+                        {
+                            "0": 6,
+                            "1": "Artificial Intelligence",
+                            "2": "Stuart Russell",
+                            "3": "Artificial Intelligence",
+                            "4": "Pearson",
+                            "5": "9780000000006",
+                            "6": 3,
+                            "7": 3,
+                            "8": "2026-12-03"
+                        },
+                        {
+                            "0": 7,
+                            "1": "Operating Systems",
+                            "2": "Abraham Silberschatz",
+                            "3": "Computer Science",
+                            "4": "Wiley",
+                            "5": "9780000000007",
+                            "6": 4,
+                            "7": 4,
+                            "8": "2026-12-03"
+                        }
+                    ],
+                    "columns": [
+                        {
+                            "title": "book_id",
+                            "field": "0",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "book_title",
+                            "field": "1",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "author",
+                            "field": "2",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "category",
+                            "field": "3",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "publisher",
+                            "field": "4",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "isbn",
+                            "field": "5",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "total_copies",
+                            "field": "6",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "available_copies",
+                            "field": "7",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "added_date",
+                            "field": "8",
+                            "dataType": {
+                                "type": 27,
+                                "needsQuotes": true
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        }
+                    ],
+                    "executionInfo": {
+                        "text": "OK, 6 records retrieved in 19.156ms"
+                    },
+                    "totalRowCount": 6,
+                    "hasMoreRows": false,
+                    "currentPage": 0,
+                    "index": 4,
+                    "sql": "\nSELECT *\nFROM Books b\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM Transactions t\n    WHERE t.book_id = b.book_id\n)",
+                    "updatable": true,
+                    "fullTableName": ""
+                }
+            ]
+        }
+    ]
+}

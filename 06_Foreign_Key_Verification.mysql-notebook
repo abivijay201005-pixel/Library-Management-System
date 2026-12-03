@@ -1,0 +1,97 @@
+{
+    "type": "MySQLNotebook",
+    "version": "1.0",
+    "caption": "DB Notebook 7",
+    "content": "USE librarymanagement_final;\r\n\r\nSELECT\r\n    TABLE_NAME,\r\n    COLUMN_NAME,\r\n    CONSTRAINT_NAME,\r\n    REFERENCED_TABLE_NAME,\r\n    REFERENCED_COLUMN_NAME\r\nFROM INFORMATION_SCHEMA.KEY_COLUMN_USAGE\r\nWHERE TABLE_SCHEMA = 'librarymanagement_final'\r\nAND REFERENCED_TABLE_NAME IS NOT NULL;\r\nUSE librarymanagement_final;\r\n\r\nSHOW CREATE TABLE Books;\r\n\r\nSHOW CREATE TABLE Users;\r\n\r\nSHOW CREATE TABLE Transactions;\r\nSHOW CREATE TABLE Books;\r\nSHOW CREATE TABLE Users;\r\nSHOW CREATE TABLE Transactions;\r\nUSE librarymanagement_final;\r\n\r\n\r\n",
+    "options": {
+        "tabSize": 4,
+        "insertSpaces": true,
+        "indentSize": 4,
+        "defaultEOL": "CRLF",
+        "trimAutoWhitespace": true
+    },
+    "viewState": {
+        "cursorState": [
+            {
+                "inSelectionMode": false,
+                "selectionStart": {
+                    "lineNumber": 7,
+                    "column": 27
+                },
+                "position": {
+                    "lineNumber": 7,
+                    "column": 27
+                }
+            }
+        ],
+        "viewState": {
+            "scrollLeft": 0,
+            "firstPosition": {
+                "lineNumber": 1,
+                "column": 1
+            },
+            "firstPositionDeltaTop": 0
+        },
+        "contributionsState": {
+            "editor.contrib.folding": {},
+            "editor.contrib.wordHighlighter": true
+        }
+    },
+    "contexts": [
+        {
+            "state": {
+                "start": 1,
+                "end": 24,
+                "language": "mysql",
+                "result": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": 0,
+                            "index": 0,
+                            "content": "MySQL Error (1064): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'SELECT\n    TABLE_NAME,\n    COLUMN_NAME,\n    CONSTRAINT_NAME,\n    REFERENCED_TABL' at line 3",
+                            "language": "ansi"
+                        }
+                    ],
+                    "executionInfo": {
+                        "text": ""
+                    }
+                },
+                "currentHeight": 115.1875,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 498
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 25,
+                "end": 25,
+                "language": "mysql",
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 0
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        }
+    ]
+}
